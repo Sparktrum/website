@@ -1,46 +1,7 @@
 // Services + Pillars
 
-const PILLARS = [
-  {
-    n: "01",
-    kicker: "Process Automation",
-    title: "Hand your repetitive work to an agent.",
-    body:
-      "We map the workflows that eat your team's week — ticket triage, invoice processing, customer onboarding — and build agents that handle them end-to-end with human escalation paths.",
-    items: [
-      "Workflow audit & cost mapping",
-      "Multi-agent orchestration",
-      "Human-in-the-loop escalation",
-      "Connected to your existing systems",
-    ],
-  },
-  {
-    n: "02",
-    kicker: "Software Design & Development",
-    title: "The product engineering you've always wanted.",
-    body:
-      "Mobile, web, enterprise. Seven years of shipping production software for retail, logistics, and marketplaces. AI-augmented where it helps, classical where it doesn't.",
-    items: [
-      "Web & mobile applications",
-      "Enterprise systems & dashboards",
-      "Marketplace & e-commerce builds",
-      "API and data infrastructure",
-    ],
-  },
-  {
-    n: "03",
-    kicker: "AI Products",
-    title: "Our own bets on what's next.",
-    body:
-      "We use what we ship. Agentic Dialog (omnichannel AI customer service) is in prototyping. FinSight (autonomous financial intelligence for SMBs) is in ideation. Both are open for design partners.",
-    items: [
-      "Agentic Dialog — customer service",
-      "FinSight — financial intelligence",
-      "Design partner program",
-      "Co-build with us",
-    ],
-  },
-];
+import React from "react";
+import { PILLARS } from "../data/services.js";
 
 function Services() {
   const [active, setActive] = React.useState(0);
@@ -119,7 +80,7 @@ function Services() {
                 <div className="mono" style={{ fontSize: 12, color: active === i ? "var(--accent-2)" : "var(--ink-3)" }}>
                   {p.n}
                 </div>
-                <div className="mono" style={{ fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: active === i ? "var(--accent-2)" : "var(--ink-3)" }}>
+                <div className="mono" style={{ fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: active === i ? "var(--bg)" : "var(--ink-3)" }}>
                   {p.kicker}
                 </div>
               </div>
@@ -181,19 +142,35 @@ function Services() {
                   </li>
                 ))}
               </ul>
+              <a
+                href={p.href}
+                className="pillar-link"
+                style={{
+                  marginTop: 22,
+                  position: "relative",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  fontSize: 14,
+                  fontWeight: 500,
+                  color: active === i ? "var(--accent-2)" : "var(--accent-ink)",
+                }}
+              >
+                {p.linkLabel} <span aria-hidden>→</span>
+              </a>
             </article>
           ))}
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .pillar:hover { transform: translateY(-2px); }
         @media (min-width: 900px) {
           .pillar-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 20px !important; }
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }
 
-Object.assign(window, { Services });
+export { Services };

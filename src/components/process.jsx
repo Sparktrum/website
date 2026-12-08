@@ -1,5 +1,7 @@
 // How we work — process section
 
+import React from "react";
+
 const STEPS = [
   {
     n: "01",
@@ -83,7 +85,7 @@ function Process() {
                 {s.body}
               </p>
               <div style={{ marginTop: "auto" }}>
-                <div className="mono" style={{ fontSize: 10.5, color: "color-mix(in oklab, var(--bg) 45%, var(--ink))", textTransform: "uppercase", letterSpacing: ".12em", marginBottom: 6 }}>
+                <div className="mono" style={{ fontSize: 10.5, color: "color-mix(in oklab, var(--bg) 65%, var(--ink))", textTransform: "uppercase", letterSpacing: ".12em", marginBottom: 6 }}>
                   output
                 </div>
                 <div className="mono" style={{ fontSize: 12.5, color: "var(--accent-2)" }}>
@@ -95,14 +97,14 @@ function Process() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 900px) {
           .process-grid { grid-template-columns: repeat(4, 1fr) !important; }
           .process-step { border-bottom: none !important; }
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }
 
-Object.assign(window, { Process });
+export { Process, STEPS };

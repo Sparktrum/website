@@ -1,5 +1,7 @@
 // Testimonials — redesigned tastefully
 
+import React from "react";
+
 const VOICES = [
   {
     quote:
@@ -100,13 +102,13 @@ function Voices() {
           ))}
         </div>
       </div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 900px) {
           .voices-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }
 
-Object.assign(window, { Voices });
+export { Voices };

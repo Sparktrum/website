@@ -1,5 +1,9 @@
 // Products section — Agentic Dialog (featured w/ chat demo) + FinSight
 
+import React from "react";
+import { ChatDemo } from "./chat-demo.jsx";
+import { SITE } from "../data/site.js";
+
 function Products() {
   return (
     <section id="products" style={{ background: "var(--bg-2)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
@@ -101,16 +105,16 @@ function Products() {
 
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a
-                  href="https://dialog-ui.proudisland-ea2368db.francecentral.azurecontainerapps.io/"
+                  href={SITE.agenticDialogDemo}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener"
                   className="btn btn-primary"
                 >
                   Open the live demo
                   <span className="arr">→</span>
                 </a>
-                <a href="#contact" className="btn btn-ghost">
-                  Pilot for your team
+                <a href="/products/agentic-dialog/" className="btn btn-ghost">
+                  How Agentic Dialog works
                 </a>
               </div>
             </div>
@@ -163,7 +167,7 @@ function Products() {
                   style={{
                     fontFamily: "var(--font-display)",
                     fontStyle: "italic",
-                    color: "var(--accent)",
+                    color: "var(--accent-ink)",
                     fontSize: "clamp(20px, 1.8vw, 24px)",
                   }}
                 >
@@ -176,10 +180,15 @@ function Products() {
                 invoices, and surfaces the moves that matter. Open for design partners.
               </p>
 
-              <a href="#contact" className="btn btn-dark">
-                Join the design partner list
-                <span className="arr">→</span>
-              </a>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a href="/#contact" className="btn btn-dark">
+                  Join the design partner list
+                  <span className="arr">→</span>
+                </a>
+                <a href="/products/finsight/" className="btn btn-ghost">
+                  About FinSight
+                </a>
+              </div>
             </div>
 
             <div
@@ -216,7 +225,7 @@ function Products() {
         </article>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 1000px) {
           .featured-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 56px !important; align-items: center; }
           .finsight-grid { grid-template-columns: 1.1fr 0.9fr !important; gap: 56px !important; align-items: center; }
@@ -224,9 +233,9 @@ function Products() {
         @media (max-width: 560px) {
           .finsight-tiles { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }
 
-Object.assign(window, { Products });
+export { Products };

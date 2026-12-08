@@ -1,19 +1,61 @@
 // Contact + Footer
 
+import React from "react";
+import { SITE } from "../data/site.js";
+
+const EMPTY_FORM = { name: "", company: "", email: "", scope: "Process Automation", budget: "$25k–$75k", message: "" };
+
 function Contact() {
-  const [form, setForm] = React.useState({ name: "", company: "", email: "", scope: "Process Automation", budget: "$25k–$75k", message: "" });
-  const [sent, setSent] = React.useState(false);
+  const [form, setForm] = React.useState(EMPTY_FORM);
+  const [status, setStatus] = React.useState("idle"); // idle | sending | sent | error
+  const honeypot = React.useRef(null);
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (honeypot.current?.value) return; // bot filled the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch(SITE.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          company: form.company,
+          email: form.email,
+          scope: form.scope,
+          budget: form.budget,
+          message: form.message,
+          page: window.location.href,
+          _subject: `New enquiry: ${form.scope}${form.company ? ` — ${form.company}` : ""}`,
+          _replyto: form.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || `HTTP ${res.status}`);
+      setStatus("sent");
+      window.dispatchEvent(new CustomEvent("sparktrum:lead", { detail: { scope: form.scope } }));
+    } catch (err) {
+      console.error("Contact form failed:", err);
+      setStatus("error");
+    }
+  };
+
+  const mailtoFallback = `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry: ${form.scope}`)}&body=${encodeURIComponent(
+    `Name: ${form.name}\nCompany: ${form.company}\nBudget: ${form.budget}\n\n${form.message}`
+  )}`;
+
   return (
     <section id="contact" style={{ borderTop: "1px solid var(--border)", background: "var(--bg-2)" }}>
-      <div className="wrap" style={{ padding: "96px 0" }}>
+      <div className="wrap" style={{ paddingTop: 96, paddingBottom: 96 }}>
         <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: 56 }}>
           <div>
             <div className="eyebrow label-dot" style={{ marginBottom: 24 }}>Let's talk</div>
             <h2 className="display" style={{ margin: 0, fontSize: "clamp(48px, 6vw, 92px)", lineHeight: 0.95, marginBottom: 28, letterSpacing: "-0.015em" }}>
-              Tell us where your team is <span className="serif-italic" style={{ color: "var(--accent)" }}>stuck.</span>
+              Tell us where your team is <span className="serif-italic" style={{ color: "var(--accent-ink)" }}>stuck.</span>
             </h2>
             <p style={{ color: "var(--ink-2)", fontSize: 17, lineHeight: 1.55, maxWidth: "46ch", marginBottom: 40 }}>
               The first conversation is a 30-minute call. We listen, ask a lot of questions,
@@ -21,9 +63,9 @@ function Contact() {
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 36 }}>
-              <ContactRow label="Email" value="contact@sparktrum.com" href="mailto:contact@sparktrum.com" />
-              <ContactRow label="Phone" value="+1 415 906 3809" href="tel:+14159063809" />
-              <ContactRow label="WhatsApp" value="Try Agentic Dialog live" href="#" />
+              <ContactRow label="Email" value={SITE.email} href={`mailto:${SITE.email}`} />
+              <ContactRow label="Phone" value={SITE.phone} href={`tel:${SITE.phoneE164}`} />
+              <ContactRow label="WhatsApp" value="Try Agentic Dialog live" href={SITE.whatsapp} external />
             </div>
 
             <div
@@ -43,19 +85,21 @@ function Contact() {
           </div>
 
           <form
-            onSubmit={(e) => {e.preventDefault();setSent(true);}}
+            onSubmit={onSubmit}
+            aria-label="Contact Sparktrum"
             style={{
               background: "var(--bg)",
               border: "1px solid var(--border)",
               borderRadius: 22,
               padding: 28,
+              position: "relative",
               display: "flex",
               flexDirection: "column",
               gap: 18
             }}>
             
-            {sent ?
-            <div style={{ padding: "48px 8px", textAlign: "center" }}>
+            {status === "sent" ?
+            <div role="status" style={{ padding: "48px 8px", textAlign: "center" }}>
                 <div className="display" style={{ fontSize: 48, lineHeight: 1, marginBottom: 14 }}>
                   Thanks, {form.name.split(" ")[0] || "friend"}.
                 </div>
@@ -64,7 +108,7 @@ function Contact() {
                 </p>
                 <button
                 type="button"
-                onClick={() => {setSent(false);setForm({ name: "", company: "", email: "", scope: "Process Automation", budget: "$25k–$75k", message: "" });}}
+                onClick={() => {setStatus("idle");setForm(EMPTY_FORM);}}
                 className="btn btn-ghost"
                 style={{ marginTop: 28 }}>
                 
@@ -74,24 +118,34 @@ function Contact() {
 
             <>
                 <div className="row">
-                  <Field label="Name" value={form.name} onChange={update("name")} placeholder="Maya Patel" />
-                  <Field label="Company" value={form.company} onChange={update("company")} placeholder="Acme Inc." />
+                  <Field label="Name" name="name" autoComplete="name" required value={form.name} onChange={update("name")} placeholder="Maya Patel" />
+                  <Field label="Company" name="company" autoComplete="organization" value={form.company} onChange={update("company")} placeholder="Acme Inc." />
                 </div>
-                <Field label="Email" type="email" required value={form.email} onChange={update("email")} placeholder="maya@acme.com" />
+                <Field label="Email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} placeholder="maya@acme.com" />
                 <div className="row">
                   <Select label="What's the work?" value={form.scope} onChange={update("scope")}
                 options={["Process Automation", "Software Development", "Agentic Dialog", "FinSight (design partner)", "Not sure yet"]} />
                   <Select label="Budget" value={form.budget} onChange={update("budget")}
                 options={["< $25k", "$25k–$75k", "$75k–$250k", "$250k+", "Exploring"]} />
                 </div>
-                <Field label="Where is your team stuck?" multi value={form.message} onChange={update("message")}
+                <Field label="Where is your team stuck?" name="message" multi required value={form.message} onChange={update("message")}
               placeholder="Tell us about the repetitive work — what your team does daily that you wish a system handled." />
+                {/* Honeypot: hidden from people, bots fill it in */}
+                <input ref={honeypot} type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+                {status === "error" &&
+              <div role="alert" style={{ padding: "12px 14px", borderRadius: 12, background: "var(--accent-soft)", color: "var(--ink)", fontSize: 14 }}>
+                    Sorry — that didn't go through. Please try again, or{" "}
+                    <a href={mailtoFallback} className="text-link">email us directly</a>.
+                  </div>
+              }
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8, gap: 12, flexWrap: "wrap" }}>
                   <div className="mono" style={{ fontSize: 11, color: "var(--ink-3)" }}>
-                    We reply within 1 business day.
+                    We reply within 1 business day.{" "}
+                    <a href="/privacy/" style={{ textDecoration: "underline" }}>Privacy</a>
                   </div>
-                  <button type="submit" className="btn btn-primary">
-                    Send message
+                  <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={status === "sending" ? { opacity: .7, cursor: "wait" } : undefined}>
+                    {status === "sending" ? "Sending…" : "Send message"}
                     <span className="arr">→</span>
                   </button>
                 </div>
@@ -101,22 +155,23 @@ function Contact() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 960px) {
           .contact-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 80px !important; }
         }
         .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
     </section>);
 
 }
 
-function ContactRow({ label, value, href }) {
+function ContactRow({ label, value, href, external }) {
   const Comp = href ? "a" : "div";
   return (
     <Comp
       href={href}
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
       style={{
         display: "grid",
         gridTemplateColumns: "100px 1fr 20px",
@@ -212,10 +267,13 @@ function Footer() {
           }}>
           
           <div>
-            <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
+            <a href="/" aria-label="Sparktrum home" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
               <img
-                src="https://www.sparktrum.com/wp-content/uploads/2021/04/cropped-Asset-1.png"
+                src="/logo.png"
                 alt="Sparktrum"
+                width="107"
+                height="40"
+                loading="lazy"
                 style={{ height: 40, width: "auto", display: "block", filter: "brightness(0) invert(1)" }}
               />
             </a>
@@ -224,52 +282,54 @@ function Footer() {
             </p>
           </div>
 
-          <FooterCol title="Studio">
-            <a href="#services">Services</a>
-            <a href="#products">Products</a>
-            <a href="#work">Work</a>
-            <a href="#process">How we work</a>
+          <FooterCol title="Services">
+            <a href="/services/ai-automation/">AI process automation</a>
+            <a href="/services/software-development/">Software development</a>
+            <a href="/work/">Case studies</a>
+            <a href="/blog/">Insights</a>
+            <a href="/about/">About us</a>
           </FooterCol>
 
           <FooterCol title="Products">
-            <a href="#products">Agentic Dialog</a>
-            <a href="#products">FinSight</a>
-            <a href="#contact">Design partners</a>
+            <a href="/products/agentic-dialog/">Agentic Dialog</a>
+            <a href="/products/finsight/">FinSight</a>
+            <a href="/#contact">Design partners</a>
           </FooterCol>
 
           <FooterCol title="Talk">
-            <a href="mailto:contact@sparktrum.com">contact@sparktrum.com</a>
-            <a href="tel:+14159063809">+1 415 906 3809</a>
-            <span style={{ color: "color-mix(in oklab, var(--bg) 55%, var(--ink))" }}>Georgia, United States</span>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>
+            <address style={{ fontStyle: "normal", color: "color-mix(in oklab, var(--bg) 55%, var(--ink))" }}>
+              {SITE.locality}, {SITE.regionName}, United States
+            </address>
           </FooterCol>
 
           <FooterCol title="Elsewhere">
-            <a href="https://www.linkedin.com/company/sparktrum" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://www.twitter.com/sparktrum" target="_blank" rel="noreferrer">Twitter / X ↗</a>
-            <a href="https://www.instagram.com/sparktrum" target="_blank" rel="noreferrer">Instagram ↗</a>
-            <a href="https://www.facebook.com/sparktrum.io" target="_blank" rel="noreferrer">Facebook ↗</a>
+            {SITE.socials.map((s) =>
+            <a key={s.href} href={s.href} target="_blank" rel="noopener me">{s.label} ↗</a>
+            )}
           </FooterCol>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 28, gap: 16, flexWrap: "wrap" }}>
           <div className="mono" style={{ fontSize: 11, color: "color-mix(in oklab, var(--bg) 55%, var(--ink))", letterSpacing: ".08em" }}>
-            © 2026 sparktrum · est. 2019
+            © {__BUILD_YEAR__} Sparktrum · est. {SITE.foundingYear}
           </div>
           <div className="mono" style={{ fontSize: 11, color: "color-mix(in oklab, var(--bg) 55%, var(--ink))", display: "flex", gap: 22 }}>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
             <span>v3.0 — May 2026</span>
           </div>
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         footer a { color: var(--bg); text-decoration: none; transition: color .2s ease; }
         footer a:hover { color: var(--accent-2); }
         @media (min-width: 900px) {
           .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr !important; gap: 40px !important; }
         }
-      `}</style>
+      ` }} />
     </footer>);
 
 }
@@ -277,7 +337,7 @@ function Footer() {
 function FooterCol({ title, children }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div className="mono" style={{ fontSize: 10.5, color: "color-mix(in oklab, var(--bg) 45%, var(--ink))", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: 6 }}>
+      <div className="mono" style={{ fontSize: 10.5, color: "color-mix(in oklab, var(--bg) 65%, var(--ink))", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: 6 }}>
         {title}
       </div>
       {React.Children.map(children, (c, i) =>
@@ -293,7 +353,7 @@ function MissionBand() {
   return (
     <section style={{ background: "var(--accent)", color: "#fff", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(800px 400px at 90% 50%, var(--accent-2), transparent 60%)", opacity: .55, pointerEvents: "none" }} />
-      <div className="wrap" style={{ padding: "96px 0", position: "relative" }}>
+      <div className="wrap" style={{ paddingTop: 96, paddingBottom: 96, position: "relative" }}>
         <div className="mono" style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.85)", marginBottom: 28, display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ display: "inline-block", width: 24, height: 1, background: "#fff" }} />
           Why we exist
@@ -307,4 +367,4 @@ function MissionBand() {
 
 }
 
-Object.assign(window, { Contact, Footer, MissionBand });
+export { Contact, Footer, MissionBand };
