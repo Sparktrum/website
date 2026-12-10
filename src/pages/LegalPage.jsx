@@ -29,8 +29,8 @@ function Privacy() {
       <h2>Sharing</h2>
       <p>
         We share information only with service providers who help us run our business — for example hosting, email,
-        analytics (Google Analytics) and our contact-form delivery service (FormSubmit, which forwards form submissions to
-        our inbox) — or where required by law.
+        and analytics (Google Analytics) — or where required by law. Contact-form messages are sent by our own web server
+        straight to our inbox.
       </p>
       <h2>Retention</h2>
       <p>We keep enquiry information for as long as needed to respond and to maintain a record of our business relationship, and then delete or anonymise it.</p>

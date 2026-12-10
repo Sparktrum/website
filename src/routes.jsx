@@ -97,7 +97,7 @@ export const ROUTES = [
     title: "Sparktrum | AI Automation Agency & Software Studio, Atlanta",
     ogTitle: "Sparktrum — Automate the work that drains your team",
     description:
-      "Sparktrum designs and builds AI agents that automate customer service, invoicing, lead qualification and data entry — plus custom web, mobile and enterprise software.",
+      "Sparktrum builds AI agents that automate customer service, invoicing, lead qualification and data entry — plus custom web, mobile and enterprise software.",
     priority: 1.0,
     changefreq: "weekly",
     render: () => <Home />,
@@ -107,30 +107,30 @@ export const ROUTES = [
   serviceRoute(
     "ai-automation",
     "AI Process Automation Services & AI Agents | Sparktrum",
-    "AI agents that take repetitive work off your team — customer inquiries, invoice processing, lead qualification, data entry — connected to your systems, with human escalation."
+    "AI agents for customer inquiries, invoice processing, lead qualification and data entry — connected to your systems, with human escalation."
   ),
   serviceRoute(
     "software-development",
     "Custom Software Development Services | Sparktrum",
-    "Custom web apps, mobile apps, enterprise systems, marketplaces and e-commerce built by Sparktrum — seven years of production software for retail, logistics and manufacturing."
+    "Custom web, mobile and enterprise software, marketplaces and e-commerce — seven years of production builds for retail, logistics and manufacturing."
   ),
 
   productRoute(
     "agentic-dialog",
     "Agentic Dialog: AI Customer Service Agent | Sparktrum",
-    "An omnichannel AI customer service agent for chat, voice, WhatsApp, SMS and email — connected to your live data so it resolves requests instead of triaging tickets."
+    "An AI customer service agent for chat, voice, WhatsApp, SMS and email — connected to your live data so it resolves requests, not just triages them."
   ),
   productRoute(
     "finsight",
     "FinSight: AI Financial Intelligence for SMBs | Sparktrum",
-    "FinSight is the always-on CFO for SMBs: cash position and runway, anomaly detection, self-updating forecasts and plain-English answers. Now recruiting design partners."
+    "FinSight is the always-on CFO for SMBs: cash and runway, anomaly detection, self-updating forecasts and plain-English answers. Now taking design partners."
   ),
 
   {
     path: "/work/",
     title: "Case Studies: Software & AI Automation | Sparktrum",
     description:
-      "Case studies from Sparktrum: a city-wide commute platform, a multi-vendor marketplace, a 12k-SKU commerce store, retail e-commerce and manufacturing internal tools.",
+      "Sparktrum case studies: a city-wide commute platform, a multi-vendor marketplace, a 12k-SKU store, retail e-commerce and manufacturing tools.",
     breadcrumbs: [HOME, { name: "Case studies", path: "/work/" }],
     og: { eyebrow: "Selected work", heading: "Case studies: software and automation we've shipped." },
     priority: 0.8,
@@ -186,7 +186,7 @@ export const ROUTES = [
     path: "/about/",
     title: "About Sparktrum — AI Automation & Software Studio",
     description:
-      "Sparktrum is an AI automation and software studio in Atlanta, Georgia with a global team. Founded in 2019, we build AI agents and custom software that take busywork off your team.",
+      "Sparktrum is an AI automation and software studio in Atlanta with a global team. Since 2019 we've built AI agents and custom software that end busywork.",
     breadcrumbs: [HOME, { name: "About", path: "/about/" }],
     og: { eyebrow: "About Sparktrum", heading: "We build the systems that take busywork off your team." },
     priority: 0.6,
@@ -199,7 +199,7 @@ export const ROUTES = [
     path: "/blog/",
     title: "Insights: AI Automation, Agents & Software | Sparktrum Blog",
     description:
-      "Practical guides on AI automation and AI agents: where to start, how agents differ from chatbots, automating invoices and customer service, and shipping agents safely.",
+      "Practical guides on AI automation: where to start, how agents differ from chatbots, automating invoices and support, and shipping agents safely.",
     breadcrumbs: [HOME, { name: "Insights", path: "/blog/" }],
     og: { eyebrow: "Insights", heading: "Notes on AI automation, agents and building software." },
     priority: 0.7,

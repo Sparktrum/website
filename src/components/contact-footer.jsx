@@ -28,10 +28,7 @@ function Contact() {
           budget: form.budget,
           message: form.message,
           page: window.location.href,
-          _subject: `New enquiry: ${form.scope}${form.company ? ` — ${form.company}` : ""}`,
-          _replyto: form.email,
-          _template: "table",
-          _captcha: "false",
+          _honey: honeypot.current?.value || "",
         }),
       });
       const data = await res.json().catch(() => ({}));

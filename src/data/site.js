@@ -24,9 +24,8 @@ export const SITE = {
     { label: "Instagram", href: "https://www.instagram.com/sparktrum" },
     { label: "Facebook", href: "https://www.facebook.com/sparktrum.io" },
   ],
-  // Form-to-email relay (static site has no server). First submission sends an activation
-  // email to SITE.email — click the link in it once, and all later submissions are delivered.
-  formEndpoint: "https://formsubmit.co/ajax/contact@sparktrum.com",
+  // public/contact.php on our own cPanel server emails each enquiry to SITE.email.
+  formEndpoint: "/contact.php",
   agenticDialogDemo: "https://dialog-ui.proudisland-ea2368db.francecentral.azurecontainerapps.io/",
 };
 
