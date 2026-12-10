@@ -20,8 +20,8 @@ npm run assets    # regenerate favicons, icons, og-image.png; convert assets/wor
   the sitemap, RSS feed and `llms.txt`.
 - **Enable analytics:** copy `.env.example` to `.env` (or set it in your host's build settings) with
   `GA4_MEASUREMENT_ID=G-XXXXXXX`. Without it, no analytics code is shipped. Contact-form sends fire a `generate_lead` event.
-- **Contact form:** posts to FormSubmit (`formEndpoint` in `src/data/site.js`), which emails contact@sparktrum.com.
-  The very first submission triggers a one-time activation email to that inbox — click the link in it.
+- **Contact form:** posts to `public/contact.php` (`formEndpoint` in `src/data/site.js`), which emails
+  contact@sparktrum.com using the server's PHP `mail()`. Needs a PHP host (cPanel); it doesn't run under `npm run dev`.
 - **Case-study screenshots:** put PNG/JPGs in `assets/work/`, run `npm run assets`, then add `images` to the case in
   `src/data/cases.js` (see the comment at the top of that file).
 
