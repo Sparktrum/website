@@ -1,97 +1,7 @@
 // Work — interactive case study viewer
 
-const CASES = [
-  {
-    slug: "vanwala",
-    client: "VanWala",
-    sector: "Logistics · Mobility",
-    year: "2022",
-    title: "A commute system for an entire city.",
-    summary:
-      "A multi-tenant commute platform connecting riders, drivers, vehicle owners, and admins — replacing pen-and-paper rosters with live tracking, predictable fares, and route automation.",
-    features: [
-      "Realtime driver + vehicle tracking with deviation alerts",
-      "Auto-generated routes from address clusters",
-      "Subscription billing for monthly commuters",
-      "Owner dashboard: utilization, fuel, payouts",
-      "Admin console for fleets across multiple cities",
-    ],
-    stack: ["Node.js", "PostgreSQL", "React Native", "Mapbox", "Twilio"],
-    outcome: "Replaced 9 spreadsheets and 3 group chats per operator.",
-  },
-  {
-    slug: "syala",
-    client: "Syala Collections",
-    sector: "Retail · E-commerce",
-    year: "2021",
-    title: "Retailer ↔ customer, with the associate still in the loop.",
-    summary:
-      "An e-commerce platform that doesn't pretend the human salesperson doesn't exist — keeps live expert chat between customers and store associates, with full inventory awareness.",
-    features: [
-      "Associate-routed live conversations",
-      "Style boards generated per-customer",
-      "Customizable product configurator",
-      "Order history visible to both sides",
-      "Mobile-first checkout flow",
-    ],
-    stack: ["Next.js", "Stripe", "Algolia", "Postgres"],
-    outcome: "Average order value lifted 28% on associate-assisted carts.",
-  },
-  {
-    slug: "farjazz",
-    client: "Farjazz Marketplace",
-    sector: "Marketplace · B2B/B2C",
-    year: "2021",
-    title: "A multi-vendor marketplace, top to bottom.",
-    summary:
-      "A complete marketplace with diverse vendor onboarding, an efficient seller central, and a single buyer experience across every category.",
-    features: [
-      "Seller central with payouts, returns, analytics",
-      "Buyer-side personalization across categories",
-      "Dispute resolution workflow",
-      "Multi-warehouse inventory",
-      "Promo & coupon engine",
-    ],
-    stack: ["Laravel", "Vue", "Redis", "Elasticsearch"],
-    outcome: "Onboarded 240+ sellers in the first quarter live.",
-  },
-  {
-    slug: "pulseuniform",
-    client: "Pulseuniform",
-    sector: "Healthcare apparel · Commerce",
-    year: "2020",
-    title: "A commerce store built for scale, not theme tinkering.",
-    summary:
-      "A scrubs and medical apparel store rebuilt around faceted search, fast PDPs, and an inventory model that handles thousands of SKUs without choking the homepage.",
-    features: [
-      "Faceted search across 12k+ SKUs",
-      "Variant matrix: size × color × fit",
-      "B2B bulk-order portal for hospitals",
-      "Saved carts and reorder flow",
-      "Embroidery customization queue",
-    ],
-    stack: ["Magento 2", "Elasticsearch", "AWS"],
-    outcome: "Search-to-cart conversion lifted ~2.1×.",
-  },
-  {
-    slug: "rajby",
-    client: "Rajby",
-    sector: "Manufacturing · ERP",
-    year: "2020",
-    title: "Internal tools that finally fit how the floor actually works.",
-    summary:
-      "A suite of internal applications for one of the region's largest denim manufacturers — production tracking, QA workflows, and shipment readiness dashboards that match real floor reality.",
-    features: [
-      "Production lot tracking across stations",
-      "QA workflow with photo capture",
-      "Shipment readiness dashboard",
-      "Role-based access for 600+ users",
-      "Offline-capable shop-floor tablets",
-    ],
-    stack: ["Django", "PostgreSQL", "Vue", "On-prem"],
-    outcome: "Daily standups reduced from 45 to 12 minutes.",
-  },
-];
+import React from "react";
+import { CASES } from "../data/cases.js";
 
 function Work() {
   const [open, setOpen] = React.useState("vanwala");
@@ -120,7 +30,8 @@ function Work() {
           }}
         >
           Most of our work lives behind login screens. What follows is what we actually
-          built and why it mattered — click a row to expand.
+          built and why it mattered — click a row to expand, or{" "}
+          <a href="/work/" className="text-link">browse all case studies</a>.
         </p>
 
         <div
@@ -151,8 +62,10 @@ function CaseRow({ c, open, onToggle, isLast }) {
   return (
     <div style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}>
       <button
+        type="button"
         onClick={onToggle}
         aria-expanded={open}
+        aria-controls={`case-${c.slug}`}
         style={{
           all: "unset",
           width: "100%",
@@ -197,8 +110,9 @@ function CaseRow({ c, open, onToggle, isLast }) {
       </button>
 
       <div
+        id={`case-${c.slug}`}
         style={{
-          maxHeight: open ? 800 : 0,
+          maxHeight: open ? 900 : 0,
           overflow: "hidden",
           transition: "max-height .55s cubic-bezier(.2,.7,.2,1)",
         }}
@@ -223,9 +137,12 @@ function CaseRow({ c, open, onToggle, isLast }) {
             <div className="mono" style={{ fontSize: 11, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: ".1em", marginBottom: 10 }}>
               ↳ outcome
             </div>
-            <p style={{ fontFamily: "var(--font-display)", fontSize: 22, fontStyle: "italic", color: "var(--accent)", margin: 0, maxWidth: "40ch" }}>
+            <p style={{ fontFamily: "var(--font-display)", fontSize: 22, fontStyle: "italic", color: "var(--accent-ink)", margin: 0, marginBottom: 24, maxWidth: "40ch" }}>
               {c.outcome}
             </p>
+            <a href={`/work/${c.slug}/`} className="btn btn-ghost" tabIndex={open ? 0 : -1}>
+              Read the {c.client} case study <span className="arr">→</span>
+            </a>
           </div>
 
           <div>
@@ -277,7 +194,7 @@ function CaseRow({ c, open, onToggle, isLast }) {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .case-row:hover { background: var(--bg-2); }
         @media (max-width: 780px) {
           .case-row { grid-template-columns: 40px 1fr 40px !important; }
@@ -286,9 +203,9 @@ function CaseRow({ c, open, onToggle, isLast }) {
         @media (min-width: 900px) {
           .case-detail { grid-template-columns: 1.1fr 0.9fr !important; gap: 60px !important; padding: 8px 80px 44px 92px !important; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }
 
-Object.assign(window, { Work });
+export { Work };
