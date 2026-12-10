@@ -1,13 +1,10 @@
 // Open Graph share-card template (1200×630). Used for the default /og-image.png and per-page /og/*.png.
 
+import fs from "node:fs";
 import sharp from "sharp";
 
-export const SPARK_PATH =
-  "M20 2 L22.4 14.5 L28.6 5.4 L25.5 17.5 L37 9.2 L29.6 19.6 L40 20 L29.6 20.4 L37 30.8 L25.5 22.5 L28.6 34.6 L22.4 25.5 L20 38 L17.6 25.5 L11.4 34.6 L14.5 22.5 L3 30.8 L10.4 20.4 L0 20 L10.4 19.6 L3 9.2 L14.5 17.5 L11.4 5.4 L17.6 14.5 Z";
-
-export const GRADIENT = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0%" stop-color="#FFB429"/><stop offset="50%" stop-color="#F26B1F"/><stop offset="100%" stop-color="#E94B22"/>
-</linearGradient>`;
+// The real logo (bolt + wordmark), embedded so the card always matches the site header.
+const LOGO = `data:image/png;base64,${fs.readFileSync(new URL("../public/logo.png", import.meta.url)).toString("base64")}`;
 
 const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -57,7 +54,6 @@ export function ogSvg({ eyebrow = "AI automation agency · Atlanta, GA", heading
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    ${GRADIENT}
     <radialGradient id="glow1" cx="88%" cy="0%" r="70%">
       <stop offset="0%" stop-color="#FFE3CC"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
@@ -69,10 +65,7 @@ export function ogSvg({ eyebrow = "AI automation agency · Atlanta, GA", heading
   <rect width="1200" height="630" fill="url(#glow1)"/>
   <rect width="1200" height="630" fill="url(#glow2)"/>
 
-  <g transform="translate(80 72) scale(1.2)">
-    <path d="${SPARK_PATH}" fill="url(#g)"/><circle cx="20" cy="20" r="3" fill="#FFFFFF"/>
-  </g>
-  <text x="142" y="108" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#0B1A2E">sparktrum</text>
+  <image href="${LOGO}" x="76" y="52" width="230" height="86" />
 
   <text x="80" y="200" font-family="Consolas, 'Courier New', monospace" font-size="20" letter-spacing="3" fill="#5B6B80">${xml(eyebrow.toUpperCase())}</text>
 

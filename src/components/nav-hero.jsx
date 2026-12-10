@@ -3,25 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { AutomationPanel, OpsTerminal, ReclaimedPanel, OrchestrationPanel, HeroCarousel } from "./hero-variants.jsx";
 
-function SparkMark({ size = 22, color }) {
-  const id = React.useId();
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFB429" />
-          <stop offset="50%" stopColor="#F26B1F" />
-          <stop offset="100%" stopColor="#E94B22" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M20 2 L22.4 14.5 L28.6 5.4 L25.5 17.5 L37 9.2 L29.6 19.6 L40 20 L29.6 20.4 L37 30.8 L25.5 22.5 L28.6 34.6 L22.4 25.5 L20 38 L17.6 25.5 L11.4 34.6 L14.5 22.5 L3 30.8 L10.4 20.4 L0 20 L10.4 19.6 L3 9.2 L14.5 17.5 L11.4 5.4 L17.6 14.5 Z"
-        fill={color || `url(#g-${id})`} />
-      <circle cx="20" cy="20" r="3" fill="var(--bg)" />
-    </svg>);
-
-}
-
 const NAV_LINKS = [
   ["Services", "/#services"],
   ["Products", "/#products"],
@@ -378,4 +359,4 @@ function ClientStrip() {
 
 }
 
-export { Nav, Hero, ClientStrip, SparkMark };
+export { Nav, Hero, ClientStrip };

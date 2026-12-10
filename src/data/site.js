@@ -26,7 +26,7 @@ export const SITE = {
   ],
   // public/contact.php on our own cPanel server emails each enquiry to SITE.email.
   formEndpoint: "/contact.php",
-  agenticDialogDemo: "https://dialog-ui.proudisland-ea2368db.francecentral.azurecontainerapps.io/",
+  agenticDialogDemo: "https://agenticdialog.com/",
 };
 
 export const absUrl = (path = "/") => SITE.url + path;

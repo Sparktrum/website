@@ -9,22 +9,20 @@ import sharp from "sharp";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(root, "public");
 
-import { SPARK_PATH, GRADIENT, renderOgPng } from "./og.mjs";
+import { renderOgPng } from "./og.mjs";
 
-// Square icon: spark centred on a background, with `inset` padding (fraction of size).
-const iconSvg = (size, { bg = "#FFFFFF", inset = 0.12, radius = 0 } = {}) => {
-  const pad = size * inset;
-  const scale = (size - pad * 2) / 40;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <defs>${GRADIENT}</defs>
-  <rect width="${size}" height="${size}" rx="${radius}" fill="${bg}"/>
-  <g transform="translate(${pad} ${pad}) scale(${scale})">
-    <path d="${SPARK_PATH}" fill="url(#g)"/><circle cx="20" cy="20" r="3" fill="${bg}"/>
-  </g>
-</svg>`;
+// Square icon: the lightning-bolt mark cut from public/logo.png (left 135px of the 577×216 logo),
+// centred with `inset` padding (fraction of size) on `bg`.
+const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
+const bolt = await sharp(path.join(pub, "logo.png")).extract({ left: 0, top: 0, width: 135, height: 216 }).png().toBuffer();
+const icon = async (size, { inset = 0.1, bg = "#FFFFFF" } = {}) => {
+  const inner = Math.round(size * (1 - inset * 2));
+  const mark = await sharp(bolt).resize(inner, inner, { fit: "contain", background: TRANSPARENT }).toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: bg } })
+    .composite([{ input: mark, gravity: "center" }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 };
-
-const png = (svg) => sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 
 // ICO container holding PNG-encoded images (supported by all modern browsers).
 function buildIco(images) {
@@ -56,14 +54,14 @@ const write = (name, buf) => {
 };
 
 console.log("Generating assets:");
-const ico16 = await png(iconSvg(16, { inset: 0.02 }));
-const ico32 = await png(iconSvg(32, { inset: 0.04 }));
-const ico48 = await png(iconSvg(48, { inset: 0.06 }));
+const ico16 = await icon(16, { inset: 0.02, bg: TRANSPARENT });
+const ico32 = await icon(32, { inset: 0.02, bg: TRANSPARENT });
+const ico48 = await icon(48, { inset: 0.02, bg: TRANSPARENT });
 write("favicon.ico", buildIco([{ size: 16, data: ico16 }, { size: 32, data: ico32 }, { size: 48, data: ico48 }]));
-write("apple-touch-icon.png", await png(iconSvg(180, { inset: 0.16 })));
-write("icon-192.png", await png(iconSvg(192, { inset: 0.12 })));
-write("icon-512.png", await png(iconSvg(512, { inset: 0.12 })));
-write("icon-512-maskable.png", await png(iconSvg(512, { inset: 0.24 })));
+write("apple-touch-icon.png", await icon(180, { inset: 0.12 }));
+write("icon-192.png", await icon(192));
+write("icon-512.png", await icon(512));
+write("icon-512-maskable.png", await icon(512, { inset: 0.22 }));
 write("og-image.png", await renderOgPng());
 
 // Case-study screenshots: assets/work/*.{png,jpg,jpeg} → public/work/*.webp (max 1600px wide)
