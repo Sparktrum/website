@@ -14,4 +14,31 @@
 <div id="root"><!--app-html--></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>
+
+
+<!-- chat widget code  -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const companyId = '0a893ad6-4f01-4192-8123-75560032e4fb';
+
+    (function (d, t) {
+        var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+        v.onload = function () {
+            if (!document.getElementById('root')) {
+                var root = d.createElement('div');
+                root.id = 'root';
+                d.body.appendChild(root);
+            }
+            if (window.chatWidget && typeof window.chatWidget.load === 'function') {
+                window.chatWidget.load({
+                    id: companyId
+                });
+            }
+        };
+        v.src = "https://agentic-dialog-898803712661.us-east4.run.app/chat_widgets.min.js";
+        v.type = "text/javascript";
+        s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+</script>
 </html>
