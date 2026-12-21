@@ -48,7 +48,7 @@ function Contact() {
   return (
     <section id="contact" style={{ borderTop: "1px solid var(--border)", background: "var(--bg-2)" }}>
       <div className="wrap" style={{ paddingTop: 96, paddingBottom: 96 }}>
-        <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: 56 }}>
+        <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 56 }}>
           <div>
             <div className="eyebrow label-dot" style={{ marginBottom: 24 }}>Let's talk</div>
             <h2 className="display" style={{ margin: 0, fontSize: "clamp(48px, 6vw, 92px)", lineHeight: 0.95, marginBottom: 28, letterSpacing: "-0.015em" }}>
@@ -154,7 +154,7 @@ function Contact() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 960px) {
-          .contact-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 80px !important; }
+          .contact-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important; gap: 80px !important; }
         }
         .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
@@ -171,7 +171,7 @@ function ContactRow({ label, value, href, external }) {
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
       style={{
         display: "grid",
-        gridTemplateColumns: "100px 1fr 20px",
+        gridTemplateColumns: "100px minmax(0, 1fr) 20px",
         gap: 16,
         alignItems: "baseline",
         padding: "12px 0",
@@ -183,7 +183,7 @@ function ContactRow({ label, value, href, external }) {
       <span className="mono" style={{ fontSize: 11, color: "var(--ink-3)", letterSpacing: ".1em", textTransform: "uppercase" }}>
         {label}
       </span>
-      <span className="display" style={{ fontSize: 22 }}>{value}</span>
+      <span className="display" style={{ fontSize: 22, overflowWrap: "anywhere" }}>{value}</span>
       {href && <span style={{ color: "var(--ink-3)" }}>↗</span>}
     </Comp>);
 

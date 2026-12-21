@@ -873,7 +873,7 @@ function HeroCarousel({ intervalMs = 7000 }) {
           flexWrap: "wrap",
         }}
       >
-        <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
           {CAROUSEL_PANELS.map((p, i) => (
             <button
               key={p.id}

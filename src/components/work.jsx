@@ -68,6 +68,7 @@ function CaseRow({ c, open, onToggle, isLast }) {
         aria-controls={`case-${c.slug}`}
         style={{
           all: "unset",
+          boxSizing: "border-box",
           width: "100%",
           padding: "26px 28px",
           display: "grid",
@@ -121,7 +122,7 @@ function CaseRow({ c, open, onToggle, isLast }) {
           style={{
             padding: "8px 28px 36px",
             display: "grid",
-            gridTemplateColumns: "1fr",
+            gridTemplateColumns: "minmax(0, 1fr)",
             gap: 32,
           }}
           className="case-detail"
@@ -196,12 +197,13 @@ function CaseRow({ c, open, onToggle, isLast }) {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .case-row:hover { background: var(--bg-2); }
+        .case-detail .btn { white-space: normal; }
         @media (max-width: 780px) {
           .case-row { grid-template-columns: 40px 1fr 40px !important; }
           .case-row > :nth-child(3), .case-row > :nth-child(4) { display: none; }
         }
         @media (min-width: 900px) {
-          .case-detail { grid-template-columns: 1.1fr 0.9fr !important; gap: 60px !important; padding: 8px 80px 44px 92px !important; }
+          .case-detail { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important; gap: 60px !important; padding: 8px 80px 44px 92px !important; }
         }
       ` }} />
     </div>

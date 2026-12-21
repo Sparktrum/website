@@ -174,7 +174,7 @@ function Hero({ variant = "drain", panel = "carousel" }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr",
+            gridTemplateColumns: "minmax(0, 1fr)",
             gap: 56,
             alignItems: "center"
           }}
@@ -321,7 +321,7 @@ function Hero({ variant = "drain", panel = "carousel" }) {
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 1000px) {
-          .hero-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 80px !important; }
+          .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important; gap: 80px !important; }
         }
         @media (max-width: 720px) {
           .stat-strip { grid-template-columns: repeat(2, 1fr) !important; gap: 24px !important; }
